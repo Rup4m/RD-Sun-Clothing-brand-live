@@ -358,7 +358,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
                   <LogoMark className="h-4 w-4" /> View storefront
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
-                <DropdownMenuItem onSelect={() => logout('/admin/login')}>
+                <DropdownMenuItem onSelect={() => logout('/')}>
                   <LogOut /> Sign out
                 </DropdownMenuItem>
               </DropdownMenuContent>
