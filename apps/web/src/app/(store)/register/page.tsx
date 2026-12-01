@@ -30,7 +30,8 @@ export default function Register() {
     try {
       await api('/auth/register', { body: v });
       await qc.invalidateQueries();
-      router.replace(`/account?verify=1${sp.get('next') ? `&next=${encodeURIComponent(sp.get('next')!)}` : ''}`);
+      const next = sp.get('next');
+      router.replace(next && next.startsWith('/') && !next.startsWith('//') ? next : '/account');
     } catch (err) {
       setError(errorMessage(err));
     }

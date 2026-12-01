@@ -189,15 +189,14 @@ export class AuthService {
     const passwordHash = await this.hashPassword(input.password);
 
     const user = await this.prisma.tx(async (tx) => {
-      const u = await tx.user.create({ data: { type: 'CUSTOMER', name: input.name, phone: input.phone, email, passwordHash } });
-      // A guest customer record with this phone may exist from earlier orders. We do NOT attach it
-      // until the phone number is verified (prevents someone claiming another person's order history).
+      // Phone verification by SMS code is switched off: the phone is trusted at sign-up, and any earlier
+      // guest orders placed with this phone are attached to the new account straight away.
+      const u = await tx.user.create({ data: { type: 'CUSTOMER', name: input.name, phone: input.phone, email, passwordHash, phoneVerifiedAt: new Date() } });
       const guest = await tx.customer.findUnique({ where: { phone: input.phone } });
-      if (!guest) await tx.customer.create({ data: { userId: u.id, name: input.name, phone: input.phone, email } });
+      if (guest && !guest.userId) await tx.customer.update({ where: { id: guest.id }, data: { userId: u.id, email: guest.email ?? email } });
+      else if (!guest) await tx.customer.create({ data: { userId: u.id, name: input.name, phone: input.phone, email } });
       return u;
     });
-    await this.sendVerification(user.id, 'PHONE', input.phone);
-    if (email) await this.sendVerification(user.id, 'EMAIL', email);
     await this.issueSession(user.id, req, res);
     return this.loadPrincipal(user.id, true);
   }

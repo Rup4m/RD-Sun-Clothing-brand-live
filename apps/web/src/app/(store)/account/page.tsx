@@ -1,10 +1,9 @@
 'use client';
 
 import { useState } from 'react';
-import { useSearchParams } from 'next/navigation';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
-import { Check, Plus, ShieldAlert, Trash2 } from 'lucide-react';
+import { Check, Plus, Trash2 } from 'lucide-react';
 import { AccountShell } from '@/components/store/account-nav';
 import { useStoreConfig } from '@/components/store/cart';
 import { Button } from '@/components/ui/button';
@@ -17,15 +16,11 @@ import { money } from '@/lib/utils';
 /* eslint-disable @typescript-eslint/no-explicit-any */
 export default function Account() {
   const qc = useQueryClient();
-  const sp = useSearchParams();
   const me = useMe();
   const profile = useQuery({ queryKey: ['profile'], queryFn: () => api<any>('/account/profile'), enabled: me.data?.type === 'CUSTOMER' });
   const addresses = useQuery({ queryKey: ['addresses'], queryFn: () => api<any[]>('/account/addresses'), enabled: !!me.data?.customerId });
-  const [code, setCode] = useState('');
   const [name, setName] = useState('');
   const [addr, setAddr] = useState<any | null>(null);
-  const verify = useMutation({ mutationFn: () => api('/auth/verify', { body: { channel: 'PHONE', code } }), onSuccess: () => { toast.success('Phone verified'); setCode(''); qc.invalidateQueries(); }, onError: (e) => toast.error(errorMessage(e)) });
-  const resend = useMutation({ mutationFn: () => api('/auth/verify/resend', { body: { channel: 'PHONE' } }), onSuccess: () => toast.success('Code sent'), onError: (e) => toast.error(errorMessage(e)) });
   const save = useMutation({ mutationFn: () => api('/account/profile', { method: 'PATCH', body: { name: name || profile.data.name, email: profile.data.email } }), onSuccess: () => { toast.success('Saved'); qc.invalidateQueries({ queryKey: ['profile'] }); qc.invalidateQueries({ queryKey: ['me'] }); } });
   const delAddr = useMutation({ mutationFn: (id: string) => api(`/account/addresses/${id}`, { method: 'DELETE' }), onSuccess: () => qc.invalidateQueries({ queryKey: ['addresses'] }) });
   const p = profile.data;
@@ -33,14 +28,6 @@ export default function Account() {
     <AccountShell title="Your account">
       {!p ? <Skeleton className="h-60 rounded-xl" /> : (
         <div className="space-y-8">
-          {!p.phoneVerifiedAt && (
-            <div className="rounded-xl border border-warning/40 bg-warning-soft/50 p-5">
-              <div className="flex items-center gap-2 text-sm font-medium"><ShieldAlert className="h-4 w-4 text-warning" /> Verify your phone {sp.get('verify') && '— we just sent you a code'}</div>
-              <p className="mt-1 text-[13px] text-muted-foreground">Verification activates order history, addresses and returns for {p.phone}.</p>
-              <form onSubmit={(e) => { e.preventDefault(); verify.mutate(); }} className="mt-3 flex max-w-sm gap-2"><Input inputMode="numeric" maxLength={6} placeholder="6-digit code" value={code} onChange={(e) => setCode(e.target.value.replace(/\D/g, ''))} /><Button type="submit" loading={verify.isPending} disabled={code.length !== 6}>Verify</Button></form>
-              <button onClick={() => resend.mutate()} className="mt-2 text-xs text-muted-foreground underline-offset-4 hover:underline">Resend code</button>
-            </div>
-          )}
           {p.customer && (
             <div className="grid grid-cols-3 gap-3">
               <div className="rounded-xl border p-4"><div className="text-xs text-muted-foreground">Orders</div><div className="mt-1 text-xl">{p.customer.orderCount}</div></div>
