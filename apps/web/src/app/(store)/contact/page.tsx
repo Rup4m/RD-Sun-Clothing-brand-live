@@ -7,6 +7,7 @@ import { Mail, MapPin, Phone } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Field, Input, Textarea } from '@/components/ui/primitives';
 import { useStoreConfig } from '@/components/store/cart';
+import { WHATSAPP, WhatsAppIcon, whatsappLink } from '@/components/store/whatsapp';
 import { api, errorMessage } from '@/lib/api';
 
 export default function Contact() {
@@ -25,6 +26,8 @@ export default function Contact() {
       <div>
         <h1 className="display text-4xl sm:text-5xl">Contact us</h1>
         <p className="mt-3 max-w-sm text-muted-foreground">Questions about sizing, an order, or a return? We usually reply within a few hours, Saturday to Thursday.</p>
+        <a href={whatsappLink('Hi RD-Sun! I have a question.')} target="_blank" rel="noopener noreferrer" className="mt-8 inline-flex h-12 items-center gap-2.5 bg-[#25D366] px-6 text-[12px] font-semibold uppercase tracking-[0.12em] text-white transition-opacity hover:opacity-90"><WhatsAppIcon className="h-5 w-5" /> Chat on WhatsApp</a>
+        <p className="mt-2 text-xs text-muted-foreground">Fastest reply — {WHATSAPP.display}</p>
         <ul className="mt-8 space-y-4 text-sm">
           {b?.supportPhone && <li className="flex items-center gap-3"><Phone className="h-4 w-4 text-brand" /><a href={`tel:${b.supportPhone}`}>{b.supportPhone}</a></li>}
           {b?.supportEmail && <li className="flex items-center gap-3"><Mail className="h-4 w-4 text-brand" /><a href={`mailto:${b.supportEmail}`}>{b.supportEmail}</a></li>}

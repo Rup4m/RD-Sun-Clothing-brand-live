@@ -14,6 +14,7 @@ import { cn, date, money } from '@/lib/utils';
 import { useCartActions, useStoreConfig } from './cart';
 import { ImageFallback, ProductCard, productGrid, type CardProduct } from './product-card';
 import { WishHeart } from './wish-heart';
+import { WhatsAppAsk, WhatsAppIcon } from './whatsapp';
 
 export interface ProductDetail {
   id: string; name: string; slug: string; description: string; brand: string; gender: string; fabric: string | null; careInstructions: string | null;
@@ -136,6 +137,10 @@ export function ProductView({ p }: { p: ProductDetail }) {
           </div>
 
           <div className="mt-6 flex items-start gap-3 bg-subtle p-4 text-[13px]"><Truck className="mt-0.5 h-4 w-4 shrink-0" strokeWidth={1.5} /><div><div className="font-medium">Delivery across Bangladesh · Cash on delivery</div><div className="mt-0.5 text-muted-foreground">Inside Dhaka 1–2 days, outside Dhaka 3–5 days.</div></div></div>
+          <WhatsAppAsk message={`Hi RD-Sun! I have a question about ${p.name}${color ? ` (${color}${variant ? `, size ${variant.size}` : ''})` : ''}`} className="mt-2 flex items-center gap-3 border p-4 text-[13px] transition-colors hover:border-foreground">
+            <WhatsAppIcon className="h-4 w-4 shrink-0 text-[#25D366]" />
+            <span><span className="font-medium">Questions about size or fit?</span> <span className="text-muted-foreground">Ask us on WhatsApp</span></span>
+          </WhatsAppAsk>
 
           <div className="mt-8 divide-y border-y">
             <Accordion title="Description" defaultOpen>

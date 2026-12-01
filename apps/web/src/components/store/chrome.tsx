@@ -15,6 +15,7 @@ import { cn, money } from '@/lib/utils';
 import { CART_OPEN_EVENT, useCart, useCartActions, useStoreConfig } from './cart';
 import { ImageFallback } from './product-card';
 import { AUTHOR } from '@/lib/author';
+import { WHATSAPP, WhatsAppIcon, whatsappLink } from './whatsapp';
 
 type Cat = { id: string; name: string; slug: string; imageUrl: string | null; parentId: string | null; _count?: { products: number } };
 type Col = { id: string; name: string; slug: string; imageUrl: string | null };
@@ -356,7 +357,7 @@ export function StoreFooter() {
         <div className="lg:col-span-2">{col('About', [['/about', 'About RD-Sun'], ['/privacy', 'Privacy policy'], ['/terms', 'Terms & conditions']])}</div>
         <div className="lg:col-span-2">
           <div className="heading mb-5 text-white">Contact</div>
-          <div className="space-y-3 text-[13px] text-white/60">{b?.supportPhone && <div>{b.supportPhone}</div>}{b?.supportEmail && <div className="break-all">{b.supportEmail}</div>}{b?.address && <div>{b.address}</div>}</div>
+          <div className="space-y-3 text-[13px] text-white/60"><a href={whatsappLink('Hi RD-Sun! I have a question.')} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-white transition-opacity hover:opacity-70"><WhatsAppIcon className="h-4 w-4 text-[#25D366]" /> WhatsApp {WHATSAPP.display}</a>{b?.supportPhone && <div>{b.supportPhone}</div>}{b?.supportEmail && <div className="break-all">{b.supportEmail}</div>}{b?.address && <div>{b.address}</div>}</div>
         </div>
       </div>
       <div className="container overflow-hidden" aria-hidden>

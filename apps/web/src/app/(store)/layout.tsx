@@ -1,5 +1,6 @@
 import { Suspense } from 'react';
 import { StoreFooter, StoreHeader } from '@/components/store/chrome';
+import { WhatsAppButton } from '@/components/store/whatsapp';
 
 export default function StoreLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -9,6 +10,7 @@ export default function StoreLayout({ children }: { children: React.ReactNode })
         <Suspense>{children}</Suspense>
       </main>
       <StoreFooter />
+      <WhatsAppButton />
     </div>
   );
 }
