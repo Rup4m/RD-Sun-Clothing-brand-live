@@ -2,6 +2,8 @@
   "name": "rd-sun",
   "private": true,
   "version": "1.0.0",
+  "author": "Rupam Debnath (https://github.com/Rup4m)",
+  "license": "UNLICENSED",
   "description": "RD-Sun \u2014 Fashion Brand Operating System (storefront, OMS, WMS, finance)",
   "packageManager": "pnpm@10.34.9",
   "engines": {

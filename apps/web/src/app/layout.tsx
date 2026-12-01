@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import { Inter } from 'next/font/google';
 import { GeistMono } from 'geist/font/mono';
 import { Providers } from '@/components/providers';
+import { AUTHOR } from '@/lib/author';
 import './globals.css';
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' });
@@ -11,6 +12,9 @@ export const metadata: Metadata = {
   description: 'RD-Sun: considered everyday clothing, made in Bangladesh.',
   metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL ?? 'http://localhost:3000'),
   openGraph: { siteName: 'RD-Sun', type: 'website' },
+  authors: [{ name: AUTHOR.name, url: AUTHOR.url }],
+  creator: AUTHOR.name,
+  publisher: 'RD-Sun',
 };
 
 export const viewport: Viewport = {

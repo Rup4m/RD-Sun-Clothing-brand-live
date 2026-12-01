@@ -159,3 +159,11 @@ scripts/backup.sh, restore.sh
 - The logo mark (`apps/web/src/components/brand/logo.tsx`, `public/logo.svg`, `app/icon.svg`) is a sun meeting the horizon: a solid upper half over four tapering bands of reflected light.
 - Brand colour is muted bronze (`#A9844D`) in light mode and champagne (`#D2B27A`) in dark mode.
 - Typeface is Geist.
+
+---
+
+## Author & copyright
+
+Designed and developed by **Rupam Debnath** — [github.com/Rup4m](https://github.com/Rup4m).
+
+© 2026 Rupam Debnath. All rights reserved. See [LICENSE](LICENSE).

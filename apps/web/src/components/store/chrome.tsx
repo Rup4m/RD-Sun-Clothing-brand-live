@@ -14,6 +14,7 @@ import { useMe } from '@/lib/auth';
 import { cn, money } from '@/lib/utils';
 import { CART_OPEN_EVENT, useCart, useCartActions, useStoreConfig } from './cart';
 import { ImageFallback } from './product-card';
+import { AUTHOR } from '@/lib/author';
 
 type Cat = { id: string; name: string; slug: string; imageUrl: string | null; parentId: string | null; _count?: { products: number } };
 type Col = { id: string; name: string; slug: string; imageUrl: string | null };
@@ -363,7 +364,10 @@ export function StoreFooter() {
       </div>
       <div className="border-t border-white/10">
         <div className="container flex flex-col items-center justify-between gap-3 py-6 text-[11px] uppercase tracking-[0.12em] text-white/50 sm:flex-row">
-          <span className="flex items-center gap-2"><LogoMark className="h-4 w-4" /> © {new Date().getFullYear()} {b?.name ?? 'RD-Sun'}</span>
+          <span className="flex flex-col items-center gap-1.5 sm:items-start">
+            <span className="flex items-center gap-2"><LogoMark className="h-4 w-4" /> © {new Date().getFullYear()} {b?.name ?? 'RD-Sun'}. All rights reserved.</span>
+            <span className="normal-case tracking-[0.04em] text-white/40">Designed &amp; developed by <a href={AUTHOR.url} target="_blank" rel="noopener noreferrer" className="text-white/70 underline-offset-4 hover:text-white hover:underline">{AUTHOR.name}</a></span>
+          </span>
           <span>{methods?.length ? methods.join(' · ') : 'Cash on delivery · bKash · Nagad · Cards'}</span>
         </div>
       </div>

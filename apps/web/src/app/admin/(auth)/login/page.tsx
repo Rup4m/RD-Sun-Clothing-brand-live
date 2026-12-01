@@ -1,5 +1,6 @@
 'use client';
 
+import { AUTHOR } from '@/lib/author';
 import { Suspense, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useForm } from 'react-hook-form';
@@ -59,6 +60,9 @@ export default function AdminLogin() {
         </Suspense>
         <p className="mt-6 text-center text-xs text-muted-foreground">Forgot your password? Ask an administrator to reset it.</p>
       </div>
+      <p className="absolute inset-x-0 bottom-6 text-center text-[11px] text-muted-foreground">
+        © {new Date().getFullYear()} RD-Sun · Designed &amp; developed by <a href={AUTHOR.url} target="_blank" rel="noopener noreferrer" className="text-foreground underline-offset-4 hover:underline">{AUTHOR.name}</a>
+      </p>
     </div>
   );
 }
