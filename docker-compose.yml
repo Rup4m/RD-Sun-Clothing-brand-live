@@ -1,0 +1,100 @@
+# RD-Sun production stack.
+#   cp .env.example .env   # fill in secrets
+#   docker compose up -d --build
+#   docker compose exec api node -e "1" && docker compose run --rm api npx ts-node ... (see README for first-run seed)
+#
+# Services: postgres, redis, api (NestJS), web (Next.js), caddy (HTTPS reverse proxy), backup (nightly pg_dump)
+
+name: rdsun
+
+x-restart: &restart
+  restart: unless-stopped
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    <<: *restart
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-rdsun}
+      POSTGRES_USER: ${POSTGRES_USER:-rdsun}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    <<: *restart
+    command: ["redis-server", "--appendonly", "yes", "--requirepass", "${REDIS_PASSWORD:?set REDIS_PASSWORD in .env}"]
+    volumes:
+      - redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "-a", "${REDIS_PASSWORD}", "ping"]
+      interval: 10s
+
+  api:
+    build: { context: ., dockerfile: apps/api/Dockerfile }
+    <<: *restart
+    env_file: .env
+    environment:
+      NODE_ENV: production
+      PORT: 4100
+      DATABASE_URL: postgresql://${POSTGRES_USER:-rdsun}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-rdsun}
+      REDIS_URL: redis://:${REDIS_PASSWORD}@redis:6379
+      COOKIE_SECURE: "true"
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+    volumes:
+      - uploads:/app/uploads
+
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+      args:
+        NEXT_PUBLIC_APP_URL: ${APP_URL}
+    <<: *restart
+    environment:
+      API_INTERNAL_URL: http://api:4100
+      NEXT_PUBLIC_APP_URL: ${APP_URL}
+    depends_on: [api]
+
+  caddy:
+    image: caddy:2-alpine
+    <<: *restart
+    ports: ["80:80", "443:443"]
+    environment:
+      DOMAIN: ${DOMAIN:?set DOMAIN in .env (e.g. rdsun.com.bd)}
+    volumes:
+      - ./infra/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddydata:/data
+      - caddyconfig:/config
+    depends_on: [web]
+
+  backup:
+    image: postgres:17-alpine
+    <<: *restart
+    environment:
+      PGHOST: postgres
+      PGUSER: ${POSTGRES_USER:-rdsun}
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+      PGDATABASE: ${POSTGRES_DB:-rdsun}
+      BACKUP_KEEP_DAYS: ${BACKUP_KEEP_DAYS:-14}
+    volumes:
+      - ./backups:/backups
+      - ./scripts/backup.sh:/backup.sh:ro
+    entrypoint: ["/bin/sh", "-c", "while true; do /bin/sh /backup.sh; sleep 86400; done"]
+    depends_on:
+      postgres: { condition: service_healthy }
+
+volumes:
+  pgdata:
+  redisdata:
+  uploads:
+  caddydata:
+  caddyconfig:

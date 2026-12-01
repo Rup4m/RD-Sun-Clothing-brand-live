@@ -1,0 +1,23 @@
+{
+  "name": "rd-sun",
+  "private": true,
+  "version": "1.0.0",
+  "description": "RD-Sun \u2014 Fashion Brand Operating System (storefront, OMS, WMS, finance)",
+  "packageManager": "pnpm@10.34.9",
+  "engines": {
+    "node": ">=20.11"
+  },
+  "scripts": {
+    "dev": "pnpm -r --parallel --filter ./apps/* dev",
+    "build": "pnpm --filter api build && pnpm --filter web build",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm --filter api test",
+    "db:migrate": "pnpm --filter api prisma:migrate",
+    "db:deploy": "pnpm --filter api prisma:deploy",
+    "db:seed": "pnpm --filter api seed",
+    "lint": "pnpm -r lint",
+    "db:seed:store": "pnpm --filter api seed:store",
+    "db:seed:history": "pnpm --filter api seed:history",
+    "db:seed:images": "pnpm --filter api seed:images"
+  }
+}

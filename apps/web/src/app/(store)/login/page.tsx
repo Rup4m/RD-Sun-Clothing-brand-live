@@ -1,0 +1,46 @@
+'use client';
+
+import Link from 'next/link';
+import { useState } from 'react';
+import { useRouter, useSearchParams } from 'next/navigation';
+import { useQueryClient } from '@tanstack/react-query';
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { z } from 'zod';
+import { Button } from '@/components/ui/button';
+import { Field, Input } from '@/components/ui/primitives';
+import { api, errorMessage } from '@/lib/api';
+
+const Schema = z.object({ identifier: z.string().min(3, 'Enter your phone or email'), password: z.string().min(1, 'Enter your password') });
+
+export default function Login() {
+  const router = useRouter();
+  const sp = useSearchParams();
+  const qc = useQueryClient();
+  const [error, setError] = useState<string | null>(null);
+  const form = useForm<z.infer<typeof Schema>>({ resolver: zodResolver(Schema) });
+  const submit = form.handleSubmit(async (v) => {
+    setError(null);
+    try {
+      await api('/auth/login', { body: { ...v, scope: 'customer' } });
+      await qc.invalidateQueries();
+      const next = sp.get('next');
+      router.replace(next && next.startsWith('/') && !next.startsWith('//') ? next : '/account');
+    } catch (e) {
+      setError(errorMessage(e));
+    }
+  });
+  return (
+    <div className="container max-w-sm py-16">
+      <h1 className="text-3xl font-light tracking-tight">Sign in</h1>
+      <p className="mt-2 text-sm text-muted-foreground">Track orders, save addresses and request returns.</p>
+      <form onSubmit={submit} className="mt-8 space-y-4" noValidate>
+        <Field label="Phone or email" error={form.formState.errors.identifier?.message}><Input autoComplete="username" autoFocus {...form.register('identifier')} /></Field>
+        <Field label="Password" error={form.formState.errors.password?.message}><Input type="password" autoComplete="current-password" {...form.register('password')} /></Field>
+        {error && <p className="rounded-lg bg-danger-soft px-3 py-2 text-[13px] text-danger" role="alert">{error}</p>}
+        <Button type="submit" size="lg" className="w-full rounded-full" loading={form.formState.isSubmitting}>Sign in</Button>
+      </form>
+      <div className="mt-6 flex justify-between text-sm"><Link href="/forgot-password" className="text-muted-foreground hover:text-foreground">Forgot password?</Link><Link href={`/register${sp.get('next') ? `?next=${encodeURIComponent(sp.get('next')!)}` : ''}`} className="link">Create account</Link></div>
+    </div>
+  );
+}

@@ -1,0 +1,19 @@
+# Automatic HTTPS (Let's Encrypt) in front of the Next.js app.
+# The Next.js server proxies /api/* to the API container, so browsers only ever talk to one origin.
+{$DOMAIN} {
+	encode zstd gzip
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		-Server
+	}
+
+	# Request size cap (product images are limited to 5 MB by the API)
+	request_body {
+		max_size 12MB
+	}
+
+	reverse_proxy web:3000
+}

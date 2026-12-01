@@ -1,0 +1,14 @@
+node_modules
+dist
+.next
+.env
+.env.*
+!.env.example
+apps/api/uploads
+backups/*.sql.gz
+coverage
+*.log
+.turbo
+next-env.d.ts
+*.tsbuildinfo
+.devdb
