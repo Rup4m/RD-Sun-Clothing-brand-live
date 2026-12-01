@@ -141,3 +141,36 @@
   from { opacity: 0; transform: translateY(16px); }
   to { opacity: 1; transform: none; }
 }
+
+/* ── Motion ─────────────────────────────────────────────────────────── */
+html { scroll-behavior: smooth; }
+
+/* Page enter (store/admin templates re-mount on every navigation) */
+@keyframes page-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.page-in { animation: page-in .55s cubic-bezier(.2,.7,.2,1) both; }
+
+/* Scroll reveal — only active once JS marks the page ready */
+.reveal-ready [data-reveal] { opacity: 0; transform: translateY(28px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); transition-delay: var(--reveal-delay, 0ms); }
+.reveal-ready [data-reveal].is-revealed { opacity: 1; transform: none; }
+/* Staggered grids: children of [data-stagger] cascade in */
+[data-stagger] > :nth-child(4n+2) { --reveal-delay: 90ms; }
+[data-stagger] > :nth-child(4n+3) { --reveal-delay: 180ms; }
+[data-stagger] > :nth-child(4n+4) { --reveal-delay: 270ms; }
+
+/* Hero: letters rise through a mask, photos open like a curtain */
+@keyframes letter-rise { from { transform: translateY(105%); } to { transform: none; } }
+.letter-mask { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .02em; }
+.letter-rise { display: inline-block; animation: letter-rise .9s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes curtain { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
+.curtain { animation: curtain 1.1s cubic-bezier(.7,0,.2,1) both; }
+@keyframes fade-soft { from { opacity: 0; } to { opacity: 1; } }
+.fade-soft { animation: fade-soft 1s ease both; }
+
+/* Button fills — outline buttons wipe in from the left */
+.btn-line { background: linear-gradient(hsl(var(--foreground)), hsl(var(--foreground))) no-repeat left / 0% 100%; transition: background-size .45s cubic-bezier(.7,0,.2,1), color .3s ease; }
+.btn-line:hover { background-size: 100% 100%; background-color: transparent; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .page-in, .letter-rise, .curtain, .fade-soft { animation: none; }
+}

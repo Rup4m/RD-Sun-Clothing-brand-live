@@ -25,7 +25,7 @@ export function ImageFallback({ name, className }: { name: string; className?: s
 export function ProductCard({ p, priority }: { p: CardProduct; priority?: boolean }) {
   const off = p.compareAt ? Math.round((1 - Number(p.price) / Number(p.compareAt)) * 100) : 0;
   return (
-    <div className="group relative">
+    <div data-reveal className="group relative">
       <Link href={`/products/${p.slug}`} className="block focus-ring">
         <div className="relative aspect-[3/4] overflow-hidden bg-subtle">
           {p.images[0] ? (

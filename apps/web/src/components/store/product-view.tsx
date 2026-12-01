@@ -166,14 +166,14 @@ export function ProductView({ p }: { p: ProductDetail }) {
         {p.related.length > 0 && (
           <section className="mt-24">
             <h2 className="display mb-8 text-3xl sm:text-4xl">You may also like</h2>
-            <div className={productGrid}>{p.related.slice(0, 4).map((r) => <ProductCard key={r.id} p={r} />)}</div>
+            <div data-stagger className={productGrid}>{p.related.slice(0, 4).map((r) => <ProductCard key={r.id} p={r} />)}</div>
           </section>
         )}
 
         {recent.length > 0 && (
           <section className="mt-24">
             <h2 className="display mb-8 text-3xl sm:text-4xl">Recently viewed</h2>
-            <div className={productGrid}>{recent.map((r) => <ProductCard key={r.id} p={r} />)}</div>
+            <div data-stagger className={productGrid}>{recent.map((r) => <ProductCard key={r.id} p={r} />)}</div>
           </section>
         )}
       </div>

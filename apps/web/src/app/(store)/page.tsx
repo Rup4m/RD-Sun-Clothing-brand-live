@@ -31,7 +31,7 @@ function pickImages(lists: CardProduct[][], n: number, skip = new Set<string>())
 
 function SectionHead({ eyebrow, title, href, cta = 'View all' }: { eyebrow?: string; title: string; href?: string; cta?: string }) {
   return (
-    <div className="mb-8 flex items-end justify-between gap-6">
+    <div data-reveal className="mb-8 flex items-end justify-between gap-6">
       <div>
         {eyebrow && <div className="eyebrow mb-2">{eyebrow}</div>}
         <h2 className="display text-3xl sm:text-4xl">{title}</h2>
@@ -46,14 +46,14 @@ function Grid({ eyebrow, title, href, items }: { eyebrow?: string; title: string
   return (
     <section className="container mt-24 sm:mt-32">
       <SectionHead eyebrow={eyebrow} title={title} href={href} />
-      <div className={productGrid}>{items.slice(0, 8).map((p, i) => <ProductCard key={p.id} p={p} priority={i < 2} />)}</div>
+      <div data-stagger className={productGrid}>{items.slice(0, 8).map((p, i) => <ProductCard key={p.id} p={p} priority={i < 2} />)}</div>
     </section>
   );
 }
 
 function Editorial({ href, img, title, sub, tall }: { href: string; img?: string | null; title: string; sub: string; tall?: boolean }) {
   return (
-    <Link href={href} className="group relative block overflow-hidden bg-subtle">
+    <Link href={href} data-reveal className="group relative block overflow-hidden bg-subtle">
       <div className={tall ? 'aspect-[3/4] sm:aspect-[4/5]' : 'aspect-[4/5]'}>
         {img ? <img src={img} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.04]" /> : <ImageFallback name={title} />}
       </div>
@@ -95,7 +95,7 @@ export default async function HomePage() {
 
       {/* ── Featured collections ── */}
       {home && (
-        <section className="mt-1 grid gap-1 md:grid-cols-2">
+        <section data-stagger className="mt-1 grid gap-1 md:grid-cols-2">
           <Editorial href="/new-arrivals" img={home.newArrivals[0]?.images[0]?.url} title="New arrivals" sub="Just landed" tall />
           <Editorial href="/best-sellers" img={home.bestSellers[0]?.images[0]?.url ?? home.featured[0]?.images[0]?.url} title="Bestsellers" sub="Most loved" tall />
           <Editorial href="/shop?gender=MEN" img={catImg(/panjabi|shirt|polo/i)} title="Men" sub="Shirts · Panjabi · Denim" />
@@ -111,7 +111,7 @@ export default async function HomePage() {
           <div className="aspect-[4/5] overflow-hidden md:aspect-auto md:min-h-[720px]">
             {story ? <img src={story} alt="" loading="lazy" className="h-full w-full object-cover" /> : <ImageFallback name="RD-Sun" />}
           </div>
-          <div className="flex flex-col justify-center px-6 py-16 sm:px-12 lg:px-20">
+          <div data-reveal className="flex flex-col justify-center px-6 py-16 sm:px-12 lg:px-20">
             <div className="text-[11px] font-medium uppercase tracking-[0.2em] text-white/60">{campaign?.name ?? 'The RD-Sun edit'}</div>
             <h2 className="display mt-5 text-5xl sm:text-6xl lg:text-7xl">Made for<br />the warm<br />hours</h2>
             <p className="mt-6 max-w-md text-[15px] leading-relaxed text-white/70">{campaign?.description ?? BRAND_LINE}</p>
@@ -126,9 +126,9 @@ export default async function HomePage() {
       {home && home.categories.length > 0 && (
         <section className="container mt-24 sm:mt-32">
           <SectionHead eyebrow="Browse" title="Shop by category" href="/categories" cta="All categories" />
-          <div className="no-scrollbar -mx-4 flex snap-x gap-3 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-4 sm:gap-5 sm:overflow-visible sm:px-0">
+          <div data-stagger className="no-scrollbar -mx-4 flex snap-x gap-3 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-4 sm:gap-5 sm:overflow-visible sm:px-0">
             {home.categories.map((c) => (
-              <Link key={c.id} href={`/categories/${c.slug}`} className="group w-[62vw] shrink-0 snap-start sm:w-auto">
+              <Link key={c.id} href={`/categories/${c.slug}`} data-reveal className="group w-[62vw] shrink-0 snap-start sm:w-auto">
                 <div className="aspect-[3/4] overflow-hidden bg-subtle">{c.image ? <img src={c.image} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-[900ms] group-hover:scale-[1.04]" /> : <ImageFallback name={c.name} />}</div>
                 <div className="mt-3 flex items-center justify-between text-[12px] font-semibold uppercase tracking-[0.1em]">{c.name}<ArrowRight className="h-3.5 w-3.5 -translate-x-1 opacity-0 transition-all group-hover:translate-x-0 group-hover:opacity-100" /></div>
               </Link>
@@ -140,7 +140,7 @@ export default async function HomePage() {
       {home && <Grid eyebrow="Selected by us" title="Featured" href="/shop" items={home.featured.filter((p) => !home.newArrivals.slice(0, 8).some((n) => n.id === p.id)).slice(0, 4)} />}
 
       {/* ── Brand identity ── */}
-      <section className="container mt-28 border-t pt-24 text-center sm:mt-36">
+      <section data-reveal className="container mt-28 border-t pt-24 text-center sm:mt-36">
         <LogoMark className="mx-auto h-12 w-12" />
         <h2 className="display mx-auto mt-8 max-w-4xl text-4xl sm:text-6xl">Calm, warm and made to last beyond a season</h2>
         <p className="mx-auto mt-6 max-w-xl text-[15px] leading-relaxed text-muted-foreground">Good fabric, honest construction and cuts that work in the Bangladeshi climate — without the noise. Every piece is designed, cut and finished in Bangladesh.</p>
@@ -149,10 +149,10 @@ export default async function HomePage() {
 
       {/* ── Promise ── */}
       <section className="container mt-24">
-        <div className="grid border-y sm:grid-cols-3 sm:divide-x">
+        <div data-stagger className="grid border-y sm:grid-cols-3 sm:divide-x">
           {[[Truck, 'Delivery across Bangladesh', 'Inside Dhaka in 1–2 days. Cash on delivery available.'], [RotateCcw, 'Easy returns & exchanges', 'Changed your mind or wrong size? Request it from your account.'], [ShieldCheck, 'Secure payments', 'bKash, Nagad and cards — verified directly with the gateway.']].map(([Icon, t, d]) => {
             const I = Icon as typeof Truck;
-            return <div key={t as string} className="flex gap-4 border-b py-8 last:border-b-0 sm:border-b-0 sm:px-8 sm:first:pl-0"><I className="h-5 w-5 shrink-0" strokeWidth={1.5} /><div><div className="heading">{t as string}</div><p className="mt-2 text-[13px] leading-relaxed text-muted-foreground">{d as string}</p></div></div>;
+            return <div key={t as string} data-reveal className="flex gap-4 border-b py-8 last:border-b-0 sm:border-b-0 sm:px-8 sm:first:pl-0"><I className="h-5 w-5 shrink-0" strokeWidth={1.5} /><div><div className="heading">{t as string}</div><p className="mt-2 text-[13px] leading-relaxed text-muted-foreground">{d as string}</p></div></div>;
           })}
         </div>
       </section>

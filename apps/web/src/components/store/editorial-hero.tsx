@@ -45,19 +45,23 @@ export function EditorialHero({ eyebrow, line, collectionHref }: { eyebrow: stri
             <span>{eyebrow}</span>
             <span className="hidden sm:inline">Dhaka · Bangladesh</span>
           </div>
-          <h1 className="reveal mt-3 font-display text-[19vw] uppercase leading-[0.8] tracking-[-0.01em] sm:text-[15vw] lg:text-[12.5vw] 2xl:text-[13.5rem]">
-            RD<span className="text-brand">—</span>SUN
+          <h1 aria-label="RD-SUN" className="mt-3 font-display text-[19vw] uppercase leading-[0.8] tracking-[-0.01em] sm:text-[15vw] lg:text-[12.5vw] 2xl:text-[13.5rem]">
+            {['R', 'D', '—', 'S', 'U', 'N'].map((ch, i) => (
+              <span key={i} aria-hidden className="letter-mask">
+                <span className={cn('letter-rise', ch === '—' && 'text-brand')} style={{ animationDelay: `${120 + i * 70}ms` }}>{ch}</span>
+              </span>
+            ))}
           </h1>
           <div className="mt-3 flex flex-wrap items-end justify-between gap-x-8 gap-y-3 sm:mt-1">
-            <p className="font-serif text-[9vw] italic leading-none sm:text-[5.5vw] lg:text-[4.2vw] 2xl:text-[4.5rem]">wear the light</p>
-            <p className="max-w-xs text-[13px] leading-relaxed text-[#111]/70">{line}</p>
+            <p className="fade-soft font-serif text-[9vw] italic leading-none sm:text-[5.5vw] lg:text-[4.2vw] 2xl:text-[4.5rem]" style={{ animationDelay: '650ms' }}>wear the light</p>
+            <p className="fade-soft max-w-xs text-[13px] leading-relaxed text-[#111]/70" style={{ animationDelay: '850ms' }}>{line}</p>
           </div>
         </div>
 
         {/* Staggered photo row */}
         <div className="relative flex flex-1 items-start justify-between gap-2.5 px-4 pb-14 sm:gap-4 sm:px-8 sm:pb-16 lg:gap-6 lg:px-12">
           {ROW.map((src, i) => (
-            <div key={src} className={cn('group/ph relative w-full overflow-hidden border border-[#111]/80 bg-[#d9d9d6] sm:w-[18%]', cells[i].cls, cells[i].hideSm && 'hidden sm:block')}>
+            <div key={src} className={cn('curtain group/ph relative w-full overflow-hidden border border-[#111]/80 bg-[#d9d9d6] sm:w-[18%]', cells[i].cls, cells[i].hideSm && 'hidden sm:block')} style={{ animationDelay: `${300 + Math.abs(2 - i) * 140}ms` }}>
               <img src={src} alt="" className="h-full w-full object-cover grayscale transition-[filter,transform] duration-700 group-hover/ph:scale-[1.03] group-hover/ph:grayscale-0" />
             </div>
           ))}

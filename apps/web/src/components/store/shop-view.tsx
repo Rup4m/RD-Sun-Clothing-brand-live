@@ -117,7 +117,7 @@ export function ShopView({ title, subtitle, banner, preset = {} }: { title: stri
                 {active.length > 0 && <button onClick={clearAll} className="btn-line mt-8">Clear filters</button>}
               </div>
             ) : (
-              <div className={cn(productGrid, 'lg:grid-cols-3 xl:grid-cols-4', list.isFetching && 'opacity-60 transition-opacity')}>{list.data?.items.map((p, i) => <ProductCard key={p.id} p={p} priority={i < 4} />)}</div>
+              <div data-stagger className={cn(productGrid, 'lg:grid-cols-3 xl:grid-cols-4', list.isFetching && 'opacity-60 transition-opacity')}>{list.data?.items.map((p, i) => <ProductCard key={p.id} p={p} priority={i < 4} />)}</div>
             )}
             {list.data && list.data.pageCount > 1 && (
               <nav className="mt-16 flex flex-wrap justify-center gap-1" aria-label="Pagination">

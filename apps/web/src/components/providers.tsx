@@ -6,6 +6,7 @@ import { Toaster, toast } from 'sonner';
 import { useState } from 'react';
 import { ApiError, errorMessage } from '@/lib/api';
 import { TooltipProvider } from '@/components/ui/tooltip';
+import { RouteProgress } from '@/components/motion';
 
 export function Providers({ children }: { children: React.ReactNode }) {
   const [client] = useState(
@@ -28,6 +29,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
   return (
     <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
       <QueryClientProvider client={client}>
+        <RouteProgress />
         <TooltipProvider delayDuration={250}>{children}</TooltipProvider>
         <Toaster position="top-center" closeButton toastOptions={{ classNames: { toast: '!bg-foreground !text-background !border-0 !shadow-float !rounded-none !text-[13px]' } }} />
       </QueryClientProvider>
