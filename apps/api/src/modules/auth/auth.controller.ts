@@ -9,7 +9,7 @@ import { AuthService } from './auth.service';
 import { CartService } from '../storefront/cart.service';
 
 const Password = z.string().min(8, 'Password must be at least 8 characters').max(128);
-const LoginSchema = z.object({ identifier: z.string().trim().min(3).max(120), password: z.string().min(1).max(128), scope: z.enum(['staff', 'customer']).default('customer') });
+const LoginSchema = z.object({ identifier: z.string().trim().min(3).max(120), password: z.string().min(1).max(128), scope: z.enum(['staff', 'customer', 'any']).default('customer') });
 const RegisterSchema = z.object({ name: z.string().trim().min(2).max(80), phone: BdPhone, email: z.string().trim().email().max(120).optional().or(z.literal('').transform(() => undefined)), password: Password });
 const VerifySchema = z.object({ channel: z.enum(['EMAIL', 'PHONE']), code: z.string().regex(/^\d{6}$/) });
 const ResendSchema = z.object({ channel: z.enum(['EMAIL', 'PHONE']) });

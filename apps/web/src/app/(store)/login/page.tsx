@@ -22,10 +22,13 @@ export default function Login() {
   const submit = form.handleSubmit(async (v) => {
     setError(null);
     try {
-      await api('/auth/login', { body: { ...v, scope: 'customer' } });
+      // One sign-in page for everyone: staff go to the admin panel, customers to their account.
+      const { user } = await api<{ user: { type: 'STAFF' | 'CUSTOMER' } }>('/auth/login', { body: { ...v, scope: 'any' } });
       await qc.invalidateQueries();
       const next = sp.get('next');
-      router.replace(next && next.startsWith('/') && !next.startsWith('//') ? next : '/account');
+      const safeNext = next && next.startsWith('/') && !next.startsWith('//') ? next : null;
+      if (user?.type === 'STAFF') router.replace(safeNext?.startsWith('/admin') ? safeNext : '/admin');
+      else router.replace(safeNext && !safeNext.startsWith('/admin') ? safeNext : '/account');
     } catch (e) {
       setError(errorMessage(e));
     }
@@ -33,7 +36,7 @@ export default function Login() {
   return (
     <div className="container max-w-sm py-16">
       <h1 className="text-3xl font-light tracking-tight">Sign in</h1>
-      <p className="mt-2 text-sm text-muted-foreground">Track orders, save addresses and request returns.</p>
+      <p className="mt-2 text-sm text-muted-foreground">Customers and staff — one sign-in. Staff go straight to the admin panel.</p>
       <form onSubmit={submit} className="mt-8 space-y-4" noValidate>
         <Field label="Phone or email" error={form.formState.errors.identifier?.message}><Input autoComplete="username" autoFocus {...form.register('identifier')} /></Field>
         <Field label="Password" error={form.formState.errors.password?.message}><Input type="password" autoComplete="current-password" {...form.register('password')} /></Field>

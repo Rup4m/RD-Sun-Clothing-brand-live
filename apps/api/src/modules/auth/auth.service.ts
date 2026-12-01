@@ -76,7 +76,8 @@ export class AuthService {
 
   // ───────────────────────── login / tokens ─────────────────────────
 
-  async login(identifier: string, password: string, req: Request, res: Response, scope: 'staff' | 'customer') {
+  async login(identifier: string, password: string, req: Request, res: Response, scope: 'staff' | 'customer' | 'any') {
+    // 'any' = the shared storefront sign-in page: customers and staff both log in there and the UI routes them.
     const id = identifier.trim().toLowerCase();
     const phone = normalizeBdPhone(id);
     const user = await this.prisma.user.findFirst({
