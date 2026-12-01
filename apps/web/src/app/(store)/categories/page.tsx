@@ -12,7 +12,7 @@ export default async function Categories() {
   const top = cats.filter((c) => !c.parentId);
   return (
     <div className="container py-10">
-      <h1 className="text-3xl font-light tracking-tight">Categories</h1>
+      <h1 className="display text-4xl sm:text-5xl">Categories</h1>
       <div className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
         {top.map((c) => (
           <Link key={c.id} href={`/categories/${c.slug}`} className="group">

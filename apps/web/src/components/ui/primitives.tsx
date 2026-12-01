@@ -11,7 +11,7 @@ import { Check, ChevronDown, Minus } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 // ─── Input / Textarea / Select ───
-const field = 'flex w-full rounded-md border border-input bg-card px-3 text-sm shadow-soft transition-colors placeholder:text-muted-foreground/70 focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/20 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-60 aria-[invalid=true]:border-danger';
+const field = 'flex w-full rounded-md border border-input bg-card px-3 text-sm transition-colors placeholder:text-muted-foreground/70 focus-visible:border-foreground focus-visible:ring-0 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-60 aria-[invalid=true]:border-danger';
 
 export const Input = React.forwardRef<HTMLInputElement, React.InputHTMLAttributes<HTMLInputElement>>(({ className, ...p }, ref) => (
   <input ref={ref} className={cn(field, 'h-9 py-1', className)} {...p} />

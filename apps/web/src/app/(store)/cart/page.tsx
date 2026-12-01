@@ -22,15 +22,15 @@ export default function CartPage() {
     return (
       <div className="container py-24 text-center">
         <ShoppingBag className="mx-auto h-8 w-8 text-muted-foreground" />
-        <h1 className="mt-4 text-2xl font-light">Your bag is empty</h1>
+        <h1 className="mt-4 display text-3xl">Your bag is empty</h1>
         <p className="mt-2 text-sm text-muted-foreground">Find something you love.</p>
-        <Button asChild className="mt-6 rounded-full"><Link href="/new-arrivals">Shop new arrivals</Link></Button>
+        <Button asChild className="mt-6 rounded-none text-[12px] font-semibold uppercase tracking-[0.14em]"><Link href="/new-arrivals">Shop new arrivals</Link></Button>
       </div>
     );
   }
   return (
     <div className="container py-10">
-      <h1 className="mb-8 text-3xl font-light tracking-tight">Bag <span className="text-muted-foreground">({c.count})</span></h1>
+      <h1 className="mb-8 display text-4xl sm:text-5xl">Bag <span className="text-muted-foreground">({c.count})</span></h1>
       <div className="grid gap-10 lg:grid-cols-[1fr_360px]">
         <ul className="divide-y border-y">
           {c.items.map((i) => (
@@ -46,7 +46,7 @@ export default function CartPage() {
                 </div>
                 {i.issue && <div className="mt-2 text-xs text-danger">{i.issue}</div>}
                 <div className="mt-auto flex items-center justify-between pt-3">
-                  <div className="flex h-9 items-center rounded-full border">
+                  <div className="flex h-9 items-center border">
                     <button className="px-3 disabled:opacity-40" disabled={qty.isPending} onClick={() => qty.mutate({ id: i.id, quantity: i.quantity - 1 })} aria-label="Decrease"><Minus className="h-3.5 w-3.5" /></button>
                     <span className="w-6 text-center text-sm tabular">{i.quantity}</span>
                     <button className="px-3 disabled:opacity-40" disabled={qty.isPending || i.quantity >= i.available} onClick={() => qty.mutate({ id: i.id, quantity: i.quantity + 1 })} aria-label="Increase"><Plus className="h-3.5 w-3.5" /></button>
@@ -73,7 +73,7 @@ export default function CartPage() {
             </form>
           )}
           <div className="mt-5 flex justify-between border-t pt-4 text-[15px] font-medium"><span>Estimated total</span><span className="tabular">{money(Number(c.subtotal) - Number(c.itemDiscount) - Number(c.couponDiscount))}</span></div>
-          <Button asChild={!blocked} disabled={blocked} size="lg" className="mt-5 w-full rounded-full">{blocked ? <span>Fix items above to continue</span> : <Link href="/checkout">Checkout</Link>}</Button>
+          <Button asChild={!blocked} disabled={blocked} size="lg" className="mt-5 w-full rounded-none text-[12px] font-semibold uppercase tracking-[0.14em]">{blocked ? <span>Fix items above to continue</span> : <Link href="/checkout">Checkout</Link>}</Button>
           <p className="mt-3 text-center text-xs text-muted-foreground">Cash on delivery · bKash · Nagad · Cards</p>
         </aside>
       </div>

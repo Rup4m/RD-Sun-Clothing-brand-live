@@ -5,56 +5,57 @@
 /* ── RD-Sun design tokens ───────────────────────────────────────────── */
 @layer base {
   :root {
-    --background: 60 9% 98%;        /* #FAFAF9 */
-    --subtle: 60 5% 95%;            /* #F4F4F2 */
+    /* Luxury streetwear palette — white, warm off-white, near-black, one beige accent */
+    --background: 0 0% 100%;        /* #FFFFFF */
+    --subtle: 60 9% 96%;            /* #F5F5F3 */
     --card: 0 0% 100%;              /* #FFFFFF */
-    --card-foreground: 0 0% 9%;
+    --card-foreground: 0 0% 7%;
     --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 9%;
-    --foreground: 0 0% 9%;          /* #171717 */
-    --muted: 60 5% 95%;
-    --muted-foreground: 0 0% 45%;   /* #737373 */
-    --border: 20 6% 90%;            /* #E7E5E4 */
-    --input: 20 6% 88%;
-    --ring: 37 35% 52%;
-    --primary: 0 0% 9%;
-    --primary-foreground: 60 9% 98%;
-    --accent: 40 20% 94%;
-    --accent-foreground: 0 0% 9%;
-    --brand: 37 37% 48%;            /* muted bronze #A9844D */
-    --brand-soft: 40 45% 93%;
-    --brand-foreground: 0 0% 100%;
-    --success: 158 45% 36%;
+    --popover-foreground: 0 0% 7%;
+    --foreground: 0 0% 7%;          /* #111111 */
+    --muted: 60 9% 96%;             /* #F5F5F3 */
+    --muted-foreground: 0 0% 47%;   /* #777777 */
+    --border: 0 0% 90%;             /* #E5E5E5 */
+    --input: 0 0% 86%;
+    --ring: 0 0% 7%;
+    --primary: 0 0% 7%;             /* #111111 */
+    --primary-foreground: 0 0% 100%;
+    --accent: 60 9% 96%;
+    --accent-foreground: 0 0% 7%;
+    --brand: 35 25% 63%;            /* #B9A58A beige */
+    --brand-soft: 36 30% 94%;
+    --brand-foreground: 0 0% 7%;
+    --success: 158 45% 32%;
     --success-soft: 152 40% 94%;
-    --warning: 35 80% 42%;
+    --warning: 35 80% 38%;
     --warning-soft: 43 80% 93%;
-    --danger: 0 60% 48%;
+    --danger: 0 62% 45%;
     --danger-soft: 0 70% 96%;
-    --info: 215 35% 45%;
+    --info: 215 35% 42%;
     --info-soft: 214 45% 95%;
     --glass: 0 0% 100%;
     --shimmer: 0 0% 100%;
   }
 
   .dark {
-    --background: 0 0% 6%;          /* #101010 */
-    --subtle: 0 0% 9%;              /* #171717 */
-    --card: 0 0% 11%;               /* #1C1C1C */
+    --background: 0 0% 7%;          /* #111111 */
+    --subtle: 0 0% 9%;
+    --card: 0 0% 9%;
     --card-foreground: 0 0% 96%;
-    --popover: 0 0% 11%;
+    --popover: 0 0% 10%;
     --popover-foreground: 0 0% 96%;
-    --foreground: 0 0% 96%;         /* #F5F5F5 */
-    --muted: 0 0% 14%;
-    --muted-foreground: 0 0% 64%;   /* #A3A3A3 */
-    --border: 0 0% 19%;             /* #303030 */
+    --foreground: 0 0% 96%;
+    --muted: 0 0% 12%;
+    --muted-foreground: 0 0% 62%;
+    --border: 0 0% 18%;
     --input: 0 0% 22%;
-    --ring: 38 40% 60%;
+    --ring: 0 0% 90%;
     --primary: 0 0% 96%;
     --primary-foreground: 0 0% 7%;
-    --accent: 0 0% 15%;
+    --accent: 0 0% 13%;
     --accent-foreground: 0 0% 96%;
-    --brand: 38 45% 62%;            /* champagne */
-    --brand-soft: 38 20% 16%;
+    --brand: 35 28% 66%;            /* beige on dark */
+    --brand-soft: 35 15% 16%;
     --brand-foreground: 0 0% 7%;
     --success: 152 40% 52%;
     --success-soft: 152 25% 14%;
@@ -64,8 +65,8 @@
     --danger-soft: 0 35% 15%;
     --info: 214 50% 66%;
     --info-soft: 214 25% 15%;
-    --glass: 0 0% 12%;
-    --shimmer: 0 0% 30%;
+    --glass: 0 0% 8%;
+    --shimmer: 0 0% 26%;
   }
 
   * { @apply border-border; }
@@ -94,7 +95,7 @@
     backdrop-filter: blur(20px) saturate(160%);
     -webkit-backdrop-filter: blur(20px) saturate(160%);
   }
-  .surface { @apply rounded-xl border bg-card shadow-soft; }
+  .surface { @apply rounded-lg border bg-card; }
   .focus-ring { @apply focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:ring-offset-1 focus-visible:ring-offset-background; }
 
   /* Skeleton with shimmer */
@@ -113,7 +114,19 @@
     .skeleton::after { animation: none; }
   }
 
-  .eyebrow { @apply text-[11px] font-medium uppercase tracking-[0.18em] text-muted-foreground; }
+  .eyebrow { @apply text-[11px] font-medium uppercase tracking-[0.16em] text-muted-foreground; }
+  /* Editorial type scale */
+  .display { @apply font-semibold uppercase leading-[0.92] tracking-[-0.03em]; }
+  .heading { @apply text-[13px] font-semibold uppercase tracking-[0.12em]; }
+  .nav-label { @apply text-[12px] font-medium uppercase tracking-[0.12em]; }
+  /* Primary / secondary CTAs */
+  .btn-solid { @apply inline-flex h-12 items-center justify-center gap-2 bg-foreground px-8 text-[12px] font-semibold uppercase tracking-[0.14em] text-background transition-opacity hover:opacity-85 focus-ring; }
+  .btn-light { @apply inline-flex h-12 items-center justify-center gap-2 bg-white px-8 text-[12px] font-semibold uppercase tracking-[0.14em] text-[#111] transition-opacity hover:opacity-85 focus-ring; }
+  .btn-line { @apply inline-flex h-12 items-center justify-center gap-2 border border-foreground px-8 text-[12px] font-semibold uppercase tracking-[0.14em] transition-colors hover:bg-foreground hover:text-background focus-ring; }
+  .link-underline { @apply relative inline-block after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-300 hover:after:scale-x-100; }
+  /* Fade-up on view (CSS only, respects reduced motion) */
+  .reveal { animation: fade-up .7s cubic-bezier(.2,.7,.2,1) both; }
+  @media (prefers-reduced-motion: reduce) { .reveal { animation: none; } }
   .link { @apply underline-offset-4 hover:underline; }
 }
 
@@ -122,4 +135,9 @@
   .no-scrollbar::-webkit-scrollbar { display: none; }
   .no-scrollbar { scrollbar-width: none; }
   .text-balance { text-wrap: balance; }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
 }

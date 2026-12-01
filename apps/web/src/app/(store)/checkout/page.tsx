@@ -73,8 +73,8 @@ export default function Checkout() {
   });
 
   if (cart.isPending || cfg.isPending) return <div className="container grid gap-10 py-10 lg:grid-cols-[1fr_400px]"><Skeleton className="h-[600px] rounded-xl" /><Skeleton className="h-96 rounded-xl" /></div>;
-  if (!c || c.items.length === 0) return <div className="container py-24 text-center"><h1 className="text-2xl font-light">Your bag is empty</h1><Button asChild className="mt-6 rounded-full"><Link href="/shop">Continue shopping</Link></Button></div>;
-  if (cfg.data && !cfg.data.guestCheckout && !isCustomer && me.isFetched) return <div className="container py-24 text-center"><h1 className="text-2xl font-light">Please sign in to check out</h1><Button asChild className="mt-6 rounded-full"><Link href="/login?next=/checkout">Sign in</Link></Button></div>;
+  if (!c || c.items.length === 0) return <div className="container py-24 text-center"><h1 className="display text-3xl">Your bag is empty</h1><Button asChild className="mt-6 rounded-none text-[12px] font-semibold uppercase tracking-[0.14em]"><Link href="/shop">Continue shopping</Link></Button></div>;
+  if (cfg.data && !cfg.data.guestCheckout && !isCustomer && me.isFetched) return <div className="container py-24 text-center"><h1 className="display text-3xl">Please sign in to check out</h1><Button asChild className="mt-6 rounded-none text-[12px] font-semibold uppercase tracking-[0.14em]"><Link href="/login?next=/checkout">Sign in</Link></Button></div>;
 
   const err = form.formState.errors;
   const methods = cfg.data?.paymentMethods ?? [];
@@ -83,7 +83,7 @@ export default function Checkout() {
 
   return (
     <div className="container py-10">
-      <h1 className="mb-8 text-3xl font-light tracking-tight">Checkout</h1>
+      <h1 className="mb-8 display text-4xl sm:text-5xl">Checkout</h1>
       <form onSubmit={submit} noValidate className="grid gap-10 lg:grid-cols-[1fr_400px]">
         <div className="space-y-10">
           {!isCustomer && <p className="rounded-xl bg-muted px-4 py-3 text-[13px]">Checking out as a guest. <Link href="/login?next=/checkout" className="underline">Sign in</Link> to use saved addresses and track orders in your account.</p>}
@@ -146,7 +146,7 @@ export default function Checkout() {
             <div className="flex justify-between border-t pt-3 text-[16px] font-medium"><span>Total</span><span className="tabular">{money(c.grandTotal)}</span></div>
           </div>
           {error && <p className="mt-4 rounded-lg bg-danger-soft px-3 py-2 text-[13px] text-danger" role="alert">{error}</p>}
-          <Button type="submit" size="lg" className="mt-5 w-full rounded-full" loading={form.formState.isSubmitting} disabled={c.items.some((i) => !i.purchasable)}>{method === 'COD' ? 'Place order' : `Pay ${money(c.grandTotal)}`}</Button>
+          <Button type="submit" size="lg" className="mt-5 w-full rounded-none text-[12px] font-semibold uppercase tracking-[0.14em]" loading={form.formState.isSubmitting} disabled={c.items.some((i) => !i.purchasable)}>{method === 'COD' ? 'Place order' : `Pay ${money(c.grandTotal)}`}</Button>
           <p className="mt-3 text-center text-[11px] text-muted-foreground">By placing your order you agree to our <Link href="/terms" className="underline">terms</Link> and <Link href="/privacy" className="underline">privacy policy</Link>.</p>
         </aside>
       </form>

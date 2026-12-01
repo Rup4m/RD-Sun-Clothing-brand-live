@@ -13,6 +13,10 @@ export interface Cart {
   subtotal: string | number; itemDiscount: string | number; couponDiscount: string | number; freeShipping: boolean; shippingCharge: string | number; shippingZone: string | null; grandTotal: string | number; count: number;
 }
 
+/** The header listens for this and slides the bag drawer open (presentation only). */
+export const CART_OPEN_EVENT = 'rdsun:open-cart';
+export const openCartDrawer = () => { if (typeof window !== 'undefined') window.dispatchEvent(new Event(CART_OPEN_EVENT)); };
+
 export function useCart(district?: string) {
   return useQuery({ queryKey: ['cart', district ?? ''], queryFn: () => api<Cart>(`/store/cart${district ? `?district=${encodeURIComponent(district)}` : ''}`), staleTime: 5_000 });
 }
@@ -25,7 +29,7 @@ export function useCartActions() {
   };
   const add = useMutation({
     mutationFn: (b: { variantId: string; quantity: number }) => api<Cart>('/store/cart/items', { body: b }),
-    onSuccess: (c) => { set(c); toast.success('Added to bag', { action: { label: 'View bag', onClick: () => (window.location.href = '/cart') } }); },
+    onSuccess: (c) => { set(c); openCartDrawer(); toast.success('Added to bag', { action: { label: 'View bag', onClick: () => (window.location.href = '/cart') } }); },
     onError: (e) => toast.error(errorMessage(e)),
   });
   const qty = useMutation({ mutationFn: (b: { id: string; quantity: number }) => api<Cart>(`/store/cart/items/${b.id}`, { method: 'PATCH', body: { quantity: b.quantity } }), onSuccess: set, onError: (e) => toast.error(errorMessage(e)) });

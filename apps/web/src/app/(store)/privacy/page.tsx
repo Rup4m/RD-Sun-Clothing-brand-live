@@ -3,7 +3,7 @@ export const metadata = { title: 'Privacy policy' };
 export default function Privacy() {
   return (
     <article className="container max-w-3xl py-16 text-[15px] leading-relaxed">
-      <h1 className="text-3xl font-light tracking-tight">Privacy policy</h1>
+      <h1 className="display text-4xl sm:text-5xl">Privacy policy</h1>
       <div className="mt-8 space-y-5 text-muted-foreground">
         <p className="rounded-lg bg-muted p-4 text-xs">Template text — review with your legal adviser and update it to reflect your business before going live.</p>
         <h2 className="text-base font-medium text-foreground">What we collect</h2>

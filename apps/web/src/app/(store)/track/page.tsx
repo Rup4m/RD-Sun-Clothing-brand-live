@@ -29,7 +29,7 @@ export default function Track() {
   const t = q.data;
   return (
     <div className="container max-w-3xl py-12">
-      <h1 className="text-3xl font-light tracking-tight">Track your order</h1>
+      <h1 className="display text-4xl sm:text-5xl">Track your order</h1>
       {!token && (
         <form onSubmit={(e) => { e.preventDefault(); setSubmitted({ order: order.trim(), phone: phone.trim() }); }} className="mt-6 grid gap-4 rounded-xl border p-5 sm:grid-cols-[1fr_1fr_auto] sm:items-end">
           <Field label="Order number"><Input value={order} onChange={(e) => setOrder(e.target.value.toUpperCase())} placeholder="RDS-2026-000123" required /></Field>

@@ -41,8 +41,8 @@ function SidebarNav({ me, collapsed, onNavigate }: { me: Me; collapsed: boolean;
             {g.items.map((i) => {
               const on = active === i.href;
               const link = (
-                <Link href={i.href} onClick={onNavigate} className={cn('flex h-8 items-center gap-2.5 rounded-md px-2.5 text-[13px] transition-colors', on ? 'bg-card font-medium text-foreground shadow-soft ring-1 ring-border' : 'text-muted-foreground hover:bg-accent/70 hover:text-foreground', collapsed && 'justify-center px-0')}>
-                  <i.icon className={cn('h-4 w-4 shrink-0', on && 'text-brand')} />
+                <Link href={i.href} onClick={onNavigate} className={cn('flex h-8 items-center gap-2.5 rounded-md px-2.5 text-[13px] transition-colors', on ? 'bg-foreground font-medium text-background' : 'text-muted-foreground hover:bg-accent hover:text-foreground', collapsed && 'justify-center px-0')}>
+                  <i.icon className="h-4 w-4 shrink-0" strokeWidth={on ? 2 : 1.75} />
                   {!collapsed && <span className="truncate">{i.label}</span>}
                 </Link>
               );
@@ -305,7 +305,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
   return (
     <div className="flex min-h-dvh bg-background">
       {/* Desktop sidebar */}
-      <aside className={cn('glass sticky top-0 hidden h-dvh shrink-0 flex-col border-r transition-[width] duration-200 lg:flex', collapsed ? 'w-[60px]' : 'w-60')}>
+      <aside className={cn('sticky top-0 hidden h-dvh shrink-0 flex-col border-r bg-subtle transition-[width] duration-200 lg:flex', collapsed ? 'w-[60px]' : 'w-60')}>
         <div className={cn('flex h-14 items-center border-b px-4', collapsed && 'justify-center px-0')}>
           <Link href="/admin" aria-label="RD-Sun admin">{collapsed ? <LogoMark /> : <Logo />}</Link>
         </div>

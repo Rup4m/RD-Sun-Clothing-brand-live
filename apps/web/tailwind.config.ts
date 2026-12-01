@@ -7,7 +7,7 @@ export default {
   darkMode: 'class',
   content: ['./src/**/*.{ts,tsx}'],
   theme: {
-    container: { center: true, padding: '1.25rem', screens: { '2xl': '1320px' } },
+    container: { center: true, padding: { DEFAULT: '1rem', sm: '1.5rem', lg: '2.5rem' }, screens: { '2xl': '1600px' } },
     extend: {
       colors: {
         border: c('border'),
@@ -28,10 +28,10 @@ export default {
         popover: { DEFAULT: c('popover'), foreground: c('popover-foreground') },
       },
       fontFamily: {
-        sans: ['var(--font-geist-sans)', 'Inter', 'system-ui', 'sans-serif'],
+        sans: ['var(--font-inter)', 'Helvetica Neue', 'Helvetica', 'Arial', 'system-ui', 'sans-serif'],
         mono: ['var(--font-geist-mono)', 'ui-monospace', 'monospace'],
       },
-      borderRadius: { lg: '0.75rem', md: '0.5rem', sm: '0.375rem', xl: '1rem' },
+      borderRadius: { lg: '0.375rem', md: '0.25rem', sm: '0.125rem', xl: '0.5rem', '2xl': '0.625rem' },
       boxShadow: {
         soft: '0 1px 2px 0 rgb(0 0 0 / 0.04), 0 1px 3px 0 rgb(0 0 0 / 0.03)',
         float: '0 8px 30px -12px rgb(0 0 0 / 0.18)',
@@ -39,8 +39,11 @@ export default {
       keyframes: {
         shimmer: { '100%': { transform: 'translateX(100%)' } },
         'fade-in': { from: { opacity: '0', transform: 'translateY(4px)' }, to: { opacity: '1', transform: 'none' } },
+        'fade-up': { from: { opacity: '0', transform: 'translateY(16px)' }, to: { opacity: '1', transform: 'none' } },
+        'slow-zoom': { from: { transform: 'scale(1.06)' }, to: { transform: 'scale(1)' } },
+        marquee: { from: { transform: 'translateX(0)' }, to: { transform: 'translateX(-50%)' } },
       },
-      animation: { shimmer: 'shimmer 1.6s infinite', 'fade-in': 'fade-in .25s ease-out both' },
+      animation: { shimmer: 'shimmer 1.6s infinite', 'fade-in': 'fade-in .25s ease-out both', 'fade-up': 'fade-up .7s cubic-bezier(.2,.7,.2,1) both', 'slow-zoom': 'slow-zoom 2.4s cubic-bezier(.2,.7,.2,1) both', marquee: 'marquee 40s linear infinite' },
     },
   },
   plugins: [animate],

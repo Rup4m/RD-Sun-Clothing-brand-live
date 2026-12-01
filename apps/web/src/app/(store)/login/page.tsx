@@ -34,14 +34,14 @@ export default function Login() {
     }
   });
   return (
-    <div className="container max-w-sm py-16">
-      <h1 className="text-3xl font-light tracking-tight">Sign in</h1>
+    <div className="container max-w-md py-20 sm:py-28">
+      <h1 className="display text-4xl sm:text-5xl">Sign in</h1>
       <p className="mt-2 text-sm text-muted-foreground">Customers and staff — one sign-in. Staff go straight to the admin panel.</p>
       <form onSubmit={submit} className="mt-8 space-y-4" noValidate>
         <Field label="Phone or email" error={form.formState.errors.identifier?.message}><Input autoComplete="username" autoFocus {...form.register('identifier')} /></Field>
         <Field label="Password" error={form.formState.errors.password?.message}><Input type="password" autoComplete="current-password" {...form.register('password')} /></Field>
         {error && <p className="rounded-lg bg-danger-soft px-3 py-2 text-[13px] text-danger" role="alert">{error}</p>}
-        <Button type="submit" size="lg" className="w-full rounded-full" loading={form.formState.isSubmitting}>Sign in</Button>
+        <Button type="submit" size="lg" className="w-full rounded-none text-[12px] font-semibold uppercase tracking-[0.14em]" loading={form.formState.isSubmitting}>Sign in</Button>
       </form>
       <div className="mt-6 flex justify-between text-sm"><Link href="/forgot-password" className="text-muted-foreground hover:text-foreground">Forgot password?</Link><Link href={`/register${sp.get('next') ? `?next=${encodeURIComponent(sp.get('next')!)}` : ''}`} className="link">Create account</Link></div>
     </div>

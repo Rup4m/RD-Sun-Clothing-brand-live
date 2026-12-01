@@ -16,11 +16,11 @@ export default function Wishlist() {
   const q = useQuery({ queryKey: ['wishlist'], queryFn: () => api<Array<{ id: string; productId: string; name: string; slug: string; price: string; image: string | null }>>('/account/wishlist'), enabled: ok });
   const remove = useMutation({ mutationFn: (pid: string) => api(`/account/wishlist/${pid}`, { method: 'DELETE' }), onSuccess: () => qc.invalidateQueries({ queryKey: ['wishlist'] }) });
   if (me.isFetched && !ok) {
-    return <div className="container py-24 text-center"><Heart className="mx-auto h-8 w-8 text-muted-foreground" /><h1 className="mt-4 text-2xl font-light">Save your favourites</h1><p className="mt-2 text-sm text-muted-foreground">Sign in to keep a wishlist across devices.</p><Button asChild className="mt-6 rounded-full"><Link href="/login?next=/wishlist">Sign in</Link></Button></div>;
+    return <div className="container py-24 text-center"><Heart className="mx-auto h-8 w-8 text-muted-foreground" /><h1 className="mt-4 display text-3xl">Save your favourites</h1><p className="mt-2 text-sm text-muted-foreground">Sign in to keep a wishlist across devices.</p><Button asChild className="mt-6 rounded-none text-[12px] font-semibold uppercase tracking-[0.14em]"><Link href="/login?next=/wishlist">Sign in</Link></Button></div>;
   }
   return (
     <div className="container py-10">
-      <h1 className="mb-8 text-3xl font-light tracking-tight">Wishlist</h1>
+      <h1 className="mb-8 display text-4xl sm:text-5xl">Wishlist</h1>
       {q.isLoading || !me.isFetched ? <ProductGridSkeleton n={4} /> : q.data?.length === 0 ? <p className="py-16 text-center text-muted-foreground">Nothing saved yet. Tap the heart on any product.</p> : (
         <div className="grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-4">
           {q.data?.map((w) => (

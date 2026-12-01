@@ -29,7 +29,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
     <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
       <QueryClientProvider client={client}>
         <TooltipProvider delayDuration={250}>{children}</TooltipProvider>
-        <Toaster position="bottom-right" closeButton toastOptions={{ classNames: { toast: 'glass-strong !border !border-border !shadow-float !rounded-xl !text-foreground' } }} />
+        <Toaster position="top-center" closeButton toastOptions={{ classNames: { toast: '!bg-foreground !text-background !border-0 !shadow-float !rounded-none !text-[13px]' } }} />
       </QueryClientProvider>
     </ThemeProvider>
   );

@@ -23,7 +23,7 @@ export default function Contact() {
   return (
     <div className="container grid gap-12 py-14 lg:grid-cols-[1fr_1.3fr]">
       <div>
-        <h1 className="text-3xl font-light tracking-tight">Contact us</h1>
+        <h1 className="display text-4xl sm:text-5xl">Contact us</h1>
         <p className="mt-3 max-w-sm text-muted-foreground">Questions about sizing, an order, or a return? We usually reply within a few hours, Saturday to Thursday.</p>
         <ul className="mt-8 space-y-4 text-sm">
           {b?.supportPhone && <li className="flex items-center gap-3"><Phone className="h-4 w-4 text-brand" /><a href={`tel:${b.supportPhone}`}>{b.supportPhone}</a></li>}
@@ -41,7 +41,7 @@ export default function Contact() {
           <Field label="Order number (if any)"><Input value={f.orderNumber} onChange={s('orderNumber')} /></Field>
           <Field label="Subject" required className="sm:col-span-2"><Input value={f.subject} onChange={s('subject')} required minLength={3} /></Field>
           <Field label="Message" required className="sm:col-span-2"><Textarea rows={5} value={f.message} onChange={s('message')} required minLength={10} /></Field>
-          <Button type="submit" size="lg" className="rounded-full sm:col-span-2" loading={m.isPending}>Send message</Button>
+          <Button type="submit" size="lg" className="rounded-none text-[12px] font-semibold uppercase tracking-[0.14em] sm:col-span-2" loading={m.isPending}>Send message</Button>
         </form>
       )}
     </div>

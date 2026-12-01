@@ -37,16 +37,16 @@ export default function Register() {
     }
   });
   return (
-    <div className="container max-w-sm py-16">
-      <h1 className="text-3xl font-light tracking-tight">Create account</h1>
-      <p className="mt-2 text-sm text-muted-foreground">We’ll send a code to verify your phone. Verifying links your past orders placed with this number.</p>
+    <div className="container max-w-md py-20 sm:py-28">
+      <h1 className="display text-4xl sm:text-5xl">Create account</h1>
+      <p className="mt-2 text-sm text-muted-foreground">Track orders, save addresses and request returns. Any past orders placed with this number are added to your account.</p>
       <form onSubmit={submit} className="mt-8 space-y-4" noValidate>
         <Field label="Full name" error={e.name?.message}><Input autoComplete="name" {...form.register('name')} /></Field>
         <Field label="Mobile number" error={e.phone?.message}><Input type="tel" autoComplete="tel" placeholder="01XXXXXXXXX" {...form.register('phone')} /></Field>
         <Field label="Email (optional)" error={e.email?.message}><Input type="email" autoComplete="email" {...form.register('email')} /></Field>
         <Field label="Password" error={e.password?.message}><Input type="password" autoComplete="new-password" {...form.register('password')} /></Field>
         {error && <p className="rounded-lg bg-danger-soft px-3 py-2 text-[13px] text-danger" role="alert">{error}</p>}
-        <Button type="submit" size="lg" className="w-full rounded-full" loading={form.formState.isSubmitting}>Create account</Button>
+        <Button type="submit" size="lg" className="w-full rounded-none text-[12px] font-semibold uppercase tracking-[0.14em]" loading={form.formState.isSubmitting}>Create account</Button>
       </form>
       <p className="mt-6 text-center text-sm text-muted-foreground">Already have an account? <Link href="/login" className="link text-foreground">Sign in</Link></p>
     </div>
