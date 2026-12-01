@@ -1,0 +1,9 @@
+# Netlify — RD-Sun website (Next.js). The API runs separately (see render.yaml).
+# Set API_INTERNAL_URL and NEXT_PUBLIC_APP_URL in Netlify → Site configuration → Environment variables.
+[build]
+  base = "apps/web"
+  command = "pnpm build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"

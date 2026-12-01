@@ -1,0 +1,31 @@
+# Render Blueprint — RD-Sun API (free plan). Render → New → Blueprint → pick this repo.
+services:
+  - type: web
+    name: rd-sun-api
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: pnpm install --frozen-lockfile && pnpm --filter api build && pnpm --filter api prisma:deploy
+    startCommand: pnpm --filter api start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "22"
+      - key: DATABASE_URL
+        sync: false          # paste your Neon connection string when asked
+      - key: JWT_ACCESS_SECRET
+        generateValue: true  # Render creates a random secret
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: JOBS_ENABLED
+        value: "true"
+      - key: STORAGE_DRIVER
+        value: local
+      - key: UPLOAD_DIR
+        value: uploads
+      - key: APP_URL
+        sync: false          # your Netlify address, e.g. https://rd-sun.netlify.app
+      - key: CORS_ORIGINS
+        sync: false          # same Netlify address
