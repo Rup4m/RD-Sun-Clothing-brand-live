@@ -4,7 +4,7 @@ dist
 .env
 .env.*
 !.env.example
-apps/api/uploads
+
 backups/*.sql.gz
 coverage
 *.log
