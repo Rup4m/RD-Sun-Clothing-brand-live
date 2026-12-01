@@ -27,7 +27,7 @@ export function ProductCard({ p, priority }: { p: CardProduct; priority?: boolea
   return (
     <div data-reveal className="group relative">
       <Link href={`/products/${p.slug}`} className="block focus-ring">
-        <div className="relative aspect-[3/4] overflow-hidden bg-subtle">
+        <div className="photo-grade relative aspect-[3/4] overflow-hidden bg-[#EEEBE5]">
           {p.images[0] ? (
             <>
               <img src={p.images[0].url} alt={p.images[0].alt ?? p.name} loading={priority ? 'eager' : 'lazy'} className="absolute inset-0 h-full w-full object-cover transition-transform duration-[900ms] ease-out group-hover:scale-[1.035]" />

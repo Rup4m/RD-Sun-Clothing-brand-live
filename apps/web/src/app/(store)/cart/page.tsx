@@ -35,7 +35,7 @@ export default function CartPage() {
         <ul className="divide-y border-y">
           {c.items.map((i) => (
             <li key={i.id} className={cn('flex gap-4 py-5', !i.purchasable && 'opacity-80')}>
-              <Link href={`/products/${i.slug}`} className="h-32 w-24 shrink-0 overflow-hidden rounded-lg bg-muted">{i.image ? <img src={i.image} alt="" className="h-full w-full object-cover" /> : <ImageFallback name="" />}</Link>
+              <Link href={`/products/${i.slug}`} className="photo-grade h-32 w-24 shrink-0 overflow-hidden bg-muted">{i.image ? <img src={i.image} alt="" className="h-full w-full object-cover" /> : <ImageFallback name="" />}</Link>
               <div className="flex min-w-0 flex-1 flex-col">
                 <div className="flex justify-between gap-4">
                   <div>

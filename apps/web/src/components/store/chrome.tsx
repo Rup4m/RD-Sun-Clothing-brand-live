@@ -203,7 +203,7 @@ export function StoreHeader() {
                 {suggest.data?.map((s) => (
                   <li key={s.slug}>
                     <Link href={`/products/${s.slug}`} onClick={() => setSearch(false)} className="group block">
-                      <div className="aspect-[3/4] overflow-hidden bg-muted">{s.image ? <img src={s.image} alt="" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" /> : <ImageFallback name={s.name} />}</div>
+                      <div className="photo-grade aspect-[3/4] overflow-hidden bg-muted">{s.image ? <img src={s.image} alt="" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" /> : <ImageFallback name={s.name} />}</div>
                       <div className="mt-2.5 text-[12px] font-medium uppercase tracking-[0.06em]">{s.name}</div>
                     </Link>
                   </li>
@@ -220,7 +220,7 @@ export function StoreHeader() {
 
 function MegaFeature({ href, img, title }: { href: string; img: string; title: string }) {
   return (
-    <Link href={href} className="group relative block aspect-[4/5] overflow-hidden bg-muted">
+    <Link href={href} className="photo-grade group relative block aspect-[4/5] overflow-hidden bg-muted">
       <img src={img} alt="" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
       <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent" />
       <div className="absolute inset-x-4 bottom-4 flex items-center justify-between text-white">
@@ -291,7 +291,7 @@ function CartDrawer({ onNavigate }: { onNavigate: () => void }) {
       <ul className="flex-1 divide-y overflow-y-auto px-5">
         {c.items.map((i) => (
           <li key={i.id} className={cn('flex gap-4 py-5', !i.purchasable && 'opacity-80')}>
-            <Link href={`/products/${i.slug}`} onClick={onNavigate} className="h-28 w-[84px] shrink-0 overflow-hidden bg-muted">{i.image ? <img src={i.image} alt="" className="h-full w-full object-cover" /> : <ImageFallback name="" />}</Link>
+            <Link href={`/products/${i.slug}`} onClick={onNavigate} className="photo-grade h-28 w-[84px] shrink-0 overflow-hidden bg-muted">{i.image ? <img src={i.image} alt="" className="h-full w-full object-cover" /> : <ImageFallback name="" />}</Link>
             <div className="flex min-w-0 flex-1 flex-col">
               <div className="flex justify-between gap-3">
                 <Link href={`/products/${i.slug}`} onClick={onNavigate} className="text-[12px] font-semibold uppercase leading-snug tracking-[0.06em] hover:opacity-70">{i.name}</Link>

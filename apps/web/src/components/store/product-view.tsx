@@ -201,7 +201,7 @@ function Gallery({ images, name }: { images: ProductDetail['images']; name: stri
       {/* Mobile carousel */}
       <div className="relative lg:hidden">
         <div ref={track} onScroll={(e) => { const el = e.currentTarget; setIdx(Math.round(el.scrollLeft / el.clientWidth)); }} className="no-scrollbar flex snap-x snap-mandatory overflow-x-auto">
-          {images.map((im, i) => <div key={im.id} className="aspect-[3/4] w-full shrink-0 snap-center bg-subtle"><img src={im.url} alt={im.alt ?? name} loading={i === 0 ? 'eager' : 'lazy'} className="h-full w-full object-cover" /></div>)}
+          {images.map((im, i) => <div key={im.id} className="photo-grade aspect-[3/4] w-full shrink-0 snap-center bg-[#EEEBE5]"><img src={im.url} alt={im.alt ?? name} loading={i === 0 ? 'eager' : 'lazy'} className="h-full w-full object-cover" /></div>)}
         </div>
         {images.length > 1 && (
           <div className="absolute inset-x-0 bottom-4 flex justify-center gap-1.5">
@@ -214,7 +214,7 @@ function Gallery({ images, name }: { images: ProductDetail['images']; name: stri
         {images.map((im, i) => (
           <div
             key={im.id}
-            className="relative aspect-[3/4] cursor-zoom-in overflow-hidden bg-subtle"
+            className="photo-grade relative aspect-[3/4] cursor-zoom-in overflow-hidden bg-[#EEEBE5]"
             onMouseMove={(e) => { const r = e.currentTarget.getBoundingClientRect(); setZoom({ i, x: ((e.clientX - r.left) / r.width) * 100, y: ((e.clientY - r.top) / r.height) * 100 }); }}
             onMouseLeave={() => setZoom(null)}
           >

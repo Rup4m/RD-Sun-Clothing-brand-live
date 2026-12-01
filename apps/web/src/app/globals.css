@@ -174,3 +174,6 @@ html { scroll-behavior: smooth; }
   html { scroll-behavior: auto; }
   .page-in, .letter-rise, .curtain, .fade-soft { animation: none; }
 }
+
+/* ── Studio grade: one warm, muted palette across all product photography ── */
+.photo-grade img { filter: sepia(.22) saturate(.78) contrast(1.05) brightness(1.02); }

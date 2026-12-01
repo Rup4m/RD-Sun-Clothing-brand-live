@@ -26,7 +26,7 @@ export default function Wishlist() {
           {q.data?.map((w) => (
             <div key={w.id} className="group relative">
               <Link href={`/products/${w.slug}`}>
-                <div className="aspect-[3/4] overflow-hidden rounded-lg bg-muted">{w.image ? <img src={w.image} alt="" className="h-full w-full object-cover" /> : <ImageFallback name={w.name} />}</div>
+                <div className="photo-grade aspect-[3/4] overflow-hidden bg-muted">{w.image ? <img src={w.image} alt="" className="h-full w-full object-cover" /> : <ImageFallback name={w.name} />}</div>
                 <div className="mt-3 flex justify-between text-[13.5px]"><span>{w.name}</span><span className="tabular">{money(w.price)}</span></div>
               </Link>
               <button onClick={() => remove.mutate(w.productId)} className="absolute right-2 top-2 rounded-full bg-background/90 p-1.5 backdrop-blur" aria-label="Remove from wishlist"><X className="h-3.5 w-3.5" /></button>

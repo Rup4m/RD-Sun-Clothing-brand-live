@@ -3,7 +3,9 @@ import { ArrowRight, RotateCcw, ShieldCheck, Truck } from 'lucide-react';
 import { LogoMark } from '@/components/brand/logo';
 import { ImageFallback, ProductCard, productGrid, type CardProduct } from '@/components/store/product-card';
 import { EditorialHero } from '@/components/store/editorial-hero';
+import { CategoryTicker, Lookbook } from '@/components/store/lookbook';
 import { serverApi } from '@/lib/server-api';
+import { cn } from '@/lib/utils';
 
 interface Home {
   featured: CardProduct[];
@@ -54,7 +56,7 @@ function Grid({ eyebrow, title, href, items }: { eyebrow?: string; title: string
 function Editorial({ href, img, title, sub, tall }: { href: string; img?: string | null; title: string; sub: string; tall?: boolean }) {
   return (
     <Link href={href} data-reveal className="group relative block overflow-hidden bg-subtle">
-      <div className={tall ? 'aspect-[3/4] sm:aspect-[4/5]' : 'aspect-[4/5]'}>
+      <div className={cn('photo-grade', tall ? 'aspect-[3/4] sm:aspect-[4/5]' : 'aspect-[4/5]')}>
         {img ? <img src={img} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.04]" /> : <ImageFallback name={title} />}
       </div>
       <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/0 to-black/0" />
@@ -108,7 +110,7 @@ export default async function HomePage() {
       {/* ── Campaign storytelling ── */}
       {home && (
         <section className="mt-24 grid bg-[#111] text-white sm:mt-32 md:grid-cols-2">
-          <div className="aspect-[4/5] overflow-hidden md:aspect-auto md:min-h-[720px]">
+          <div className="photo-grade aspect-[4/5] overflow-hidden md:aspect-auto md:min-h-[720px]">
             {story ? <img src={story} alt="" loading="lazy" className="h-full w-full object-cover" /> : <ImageFallback name="RD-Sun" />}
           </div>
           <div data-reveal className="flex flex-col justify-center px-6 py-16 sm:px-12 lg:px-20">
@@ -120,7 +122,11 @@ export default async function HomePage() {
         </section>
       )}
 
+      <Lookbook />
+
       <Grid eyebrow="Most loved" title="Bestsellers" href="/best-sellers" items={home?.bestSellers ?? []} />
+
+      {home && <CategoryTicker categories={home.categories} />}
 
       {/* ── Categories ── */}
       {home && home.categories.length > 0 && (
@@ -129,7 +135,7 @@ export default async function HomePage() {
           <div data-stagger className="no-scrollbar -mx-4 flex snap-x gap-3 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-4 sm:gap-5 sm:overflow-visible sm:px-0">
             {home.categories.map((c) => (
               <Link key={c.id} href={`/categories/${c.slug}`} data-reveal className="group w-[62vw] shrink-0 snap-start sm:w-auto">
-                <div className="aspect-[3/4] overflow-hidden bg-subtle">{c.image ? <img src={c.image} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-[900ms] group-hover:scale-[1.04]" /> : <ImageFallback name={c.name} />}</div>
+                <div className="photo-grade aspect-[3/4] overflow-hidden bg-subtle">{c.image ? <img src={c.image} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-[900ms] group-hover:scale-[1.04]" /> : <ImageFallback name={c.name} />}</div>
                 <div className="mt-3 flex items-center justify-between text-[12px] font-semibold uppercase tracking-[0.1em]">{c.name}<ArrowRight className="h-3.5 w-3.5 -translate-x-1 opacity-0 transition-all group-hover:translate-x-0 group-hover:opacity-100" /></div>
               </Link>
             ))}
