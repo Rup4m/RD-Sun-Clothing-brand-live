@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { ArrowRight, RotateCcw, ShieldCheck, Truck } from 'lucide-react';
 import { LogoMark } from '@/components/brand/logo';
 import { ImageFallback, ProductCard, productGrid, type CardProduct } from '@/components/store/product-card';
+import { EditorialHero } from '@/components/store/editorial-hero';
 import { serverApi } from '@/lib/server-api';
 
 interface Home {
@@ -69,7 +70,6 @@ function Editorial({ href, img, title, sub, tall }: { href: string; img?: string
 export default async function HomePage() {
   const home = await serverApi<Home>('/store/home', 60);
   const used = new Set<string>();
-  const heroImgs = home ? pickImages([home.featured, home.newArrivals, home.bestSellers], 3, used) : [];
   const campaign = home?.collections[0];
   // Category tile image, else a photo of any product in a matching category.
   const taken = new Set([home?.newArrivals[0]?.images[0]?.url, home?.bestSellers[0]?.images[0]?.url ?? home?.featured[0]?.images[0]?.url]);
@@ -81,28 +81,8 @@ export default async function HomePage() {
 
   return (
     <>
-      {/* ── Hero campaign ── */}
-      <section className="relative h-[calc(100svh-4rem)] max-h-[920px] min-h-[560px] overflow-hidden bg-[#111] text-white">
-        <div className="absolute inset-0 grid grid-cols-1 md:grid-cols-3">
-          {heroImgs.length ? heroImgs.map((im, i) => (
-            <div key={im.slug} className={i > 0 ? 'hidden overflow-hidden md:block' : 'overflow-hidden'}>
-              <img src={im.url} alt="" className="h-full w-full animate-slow-zoom object-cover motion-reduce:animate-none" style={{ animationDelay: `${i * 120}ms` }} fetchPriority={i === 0 ? 'high' : undefined} />
-            </div>
-          )) : <div className="grid place-items-center md:col-span-3"><LogoMark className="h-24 w-24 opacity-60" /></div>}
-        </div>
-        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-black/20" />
-        <div className="container relative flex h-full flex-col justify-end pb-12 sm:pb-16">
-          <div className="reveal max-w-3xl">
-            <div className="text-[11px] font-medium uppercase tracking-[0.2em] text-white/80">{campaign?.name ?? 'New season'}</div>
-            <h1 className="display mt-4 text-[12.5vw] sm:text-7xl lg:text-[8.5rem]">Wear<br />the light</h1>
-            <p className="mt-5 max-w-md text-[15px] leading-relaxed text-white/80">{campaign?.description ?? BRAND_LINE}</p>
-            <div className="mt-8 grid grid-cols-2 gap-2 sm:flex sm:gap-3">
-              <Link href={campaign ? `/collections/${campaign.slug}` : '/new-arrivals'} className="btn-light px-4 sm:px-8">Shop the collection</Link>
-              <Link href="/shop" className="inline-flex h-12 items-center justify-center border border-white/70 px-4 sm:px-8 text-[12px] font-semibold uppercase tracking-[0.14em] transition-colors hover:bg-white hover:text-[#111]">Shop all</Link>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* ── Editorial hero ── */}
+      <EditorialHero eyebrow={campaign?.name ?? 'New season'} line={campaign?.description ?? BRAND_LINE} collectionHref={campaign ? `/collections/${campaign.slug}` : '/new-arrivals'} />
 
       {/* ── Service ticker ── */}
       <div className="overflow-hidden border-b bg-background py-3.5">

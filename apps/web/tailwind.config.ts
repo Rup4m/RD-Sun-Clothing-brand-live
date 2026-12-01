@@ -30,6 +30,8 @@ export default {
       fontFamily: {
         sans: ['var(--font-inter)', 'Helvetica Neue', 'Helvetica', 'Arial', 'system-ui', 'sans-serif'],
         mono: ['var(--font-geist-mono)', 'ui-monospace', 'monospace'],
+        display: ['var(--font-anton)', 'Impact', 'Haettenschweiler', 'sans-serif'],
+        serif: ['var(--font-serif)', 'Georgia', 'serif'],
       },
       borderRadius: { lg: '0.375rem', md: '0.25rem', sm: '0.125rem', xl: '0.5rem', '2xl': '0.625rem' },
       boxShadow: {
@@ -42,8 +44,9 @@ export default {
         'fade-up': { from: { opacity: '0', transform: 'translateY(16px)' }, to: { opacity: '1', transform: 'none' } },
         'slow-zoom': { from: { transform: 'scale(1.06)' }, to: { transform: 'scale(1)' } },
         marquee: { from: { transform: 'translateX(0)' }, to: { transform: 'translateX(-50%)' } },
+        'strip-down': { from: { transform: 'translateY(-50%)' }, to: { transform: 'translateY(0)' } },
       },
-      animation: { shimmer: 'shimmer 1.6s infinite', 'fade-in': 'fade-in .25s ease-out both', 'fade-up': 'fade-up .7s cubic-bezier(.2,.7,.2,1) both', 'slow-zoom': 'slow-zoom 2.4s cubic-bezier(.2,.7,.2,1) both', marquee: 'marquee 40s linear infinite' },
+      animation: { shimmer: 'shimmer 1.6s infinite', 'fade-in': 'fade-in .25s ease-out both', 'fade-up': 'fade-up .7s cubic-bezier(.2,.7,.2,1) both', 'slow-zoom': 'slow-zoom 2.4s cubic-bezier(.2,.7,.2,1) both', marquee: 'marquee 40s linear infinite', 'strip-down': 'strip-down 38s linear infinite' },
     },
   },
   plugins: [animate],

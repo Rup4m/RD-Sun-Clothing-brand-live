@@ -91,3 +91,21 @@ Photos are free for commercial use under the licence listed (CC0 / Public Domain
 | Jamdani Accent Panjabi | all | beccapie | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Kurta_pajamas_for_men_Indian_Dress.jpg |
 | Lotus Mandarin Collar Shirt | all | Kent Wang | CC BY-SA 2.0 | https://www.flickr.com/photos/27454212@N00/21739357985 |
 | Lotus Mandarin Collar Shirt | all | sipes23 | CC BY 2.0 | https://www.flickr.com/photos/74922557@N00/52987109787 |
+
+## Homepage editorial photos (apps/web/public/editorial)
+
+| Slot | Creator | Licence | Source |
+|---|---|---|---|
+| Homepage row 1 | Daria Shevtsova | CC0 | https://stocksnap.io/photo/model-pose-Q8FQMQWYKB |
+| Homepage row 2 | Matt Moloney | CC0 | https://stocksnap.io/photo/woman-urban-OLJZKBI4DD |
+| Homepage row 3 | Freestocks.org | CC0 | https://stocksnap.io/photo/people-woman-R9D4T9AAQK |
+| Homepage row 4 | Kris Kemp | CC0 | https://stocksnap.io/photo/fashion-model-ZI3P3U28P8 |
+| Homepage row 5 | Brooke Cagle | CC0 | https://stocksnap.io/photo/people-guy-A26MYFX600 |
+| Homepage strip 1 | Candace McDaniel | CC0 | https://stocksnap.io/photo/woman-model-YIRJON82L8 |
+| Homepage strip 2 | Matt Moloney | CC0 | https://stocksnap.io/photo/urban-fashion-7IOQMO7JTF |
+| Homepage strip 3 | Matt Moloney | CC0 | https://stocksnap.io/photo/fashion-woman-FZXCFSBZ2W |
+| Homepage strip 4 | Kristin Hardwick | CC0 | https://stocksnap.io/photo/male-professional-LLBULYYEGR |
+| Homepage strip 5 | Matt Moloney | CC0 | https://stocksnap.io/photo/woman-urban-FZL8JOIUKV |
+| Homepage strip 6 | Jonas Svidras | CC0 | https://stocksnap.io/photo/classy-man-XKAZLYB5NV |
+| Homepage strip 7 | Candace McDaniel | CC0 | https://stocksnap.io/photo/woman-model-CRHFNXOZMG |
+| Homepage strip 8 | Matt Moloney | CC0 | https://stocksnap.io/photo/urban-fashion-3SSVDFKER2 |
